@@ -1,0 +1,34 @@
+{% extends 'ManageCash/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>{{ heading }}</h2>
+        <form method="post">
+            {% csrf_token %}
+
+            {% if kind == 'income' %}
+                <div class="mb-3">
+                    <label class="form-label">Source</label>
+                    <input type="text" name="source" class="form-control" value="{{ form.source.value|default:'' }}">
+                    <div class="text-danger">{{ form.source.errors }}</div>
+                </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label">Amount</label>
+                <input type="number" step="0.01" name="amount" class="form-control" value="{{ form.amount.value|default:'' }}">
+                <div class="text-danger">{{ form.amount.errors }}</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <input type="text" name="description" class="form-control" value="{{ form.description.value|default:'' }}">
+                <div class="text-danger">{{ form.description.errors }}</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

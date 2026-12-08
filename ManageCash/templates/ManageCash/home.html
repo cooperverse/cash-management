@@ -1,0 +1,13 @@
+{% extends 'ManageCash/base.html' %}
+{% block content %}
+<div class="p-5 bg-light rounded text-center">
+    <h1>Welcome to Manage Cash</h1>
+    <p>Keep track of your income and expenses, and see your balance.</p>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'register' %}" class="btn btn-primary">Register</a>
+        <a href="{% url 'login' %}" class="btn btn-secondary">Login</a>
+    {% else %}
+        <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+    {% endif %}
+</div>
+{% endblock %}
